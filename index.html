@@ -108,15 +108,21 @@
   .hero-proof .pt strong{color:#fff;font-weight:800}
 
   /* CLIENTES (mural de logos) */
-  .clients{border-top:1px solid var(--line);padding:46px 0 8px}
-  .clients-lead{text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:28px}
-  .clirow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px 58px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);padding:36px 24px}
-  .clirow .lw{display:inline-flex;align-items:center;justify-content:center;height:52px}
-  .clirow .lw img{max-height:48px;max-width:180px;width:auto;object-fit:contain;transition:transform .3s var(--ease)}
-  .clirow .lw:hover img{transform:scale(1.06)}
-  .clirow .lw b{display:none;font-size:clamp(18px,2vw,24px);font-weight:800;letter-spacing:-.02em;color:#99a2ad;white-space:nowrap}
-  .clirow .lw.noimg b{display:block}
-  @media(max-width:600px){.clirow{gap:22px 38px;padding:28px 16px}.clirow .lw img{max-height:38px;max-width:132px}}
+  .clients{border-top:1px solid var(--line);padding:46px 0 14px;overflow:hidden}
+  .clients-lead{text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:26px}
+  .marq{position:relative;overflow:hidden;padding:7px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .marq+.marq{margin-top:4px}
+  .marq .track{display:flex;align-items:center;width:max-content;animation:scrollx 95s linear infinite}
+  .marq.r2 .track{animation-direction:reverse}
+  .marq:hover .track{animation-play-state:paused}
+  .marq .lw{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px}
+  .marq .lw img{max-height:40px;max-width:150px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.6;transition:.3s var(--ease)}
+  .marq .lw:hover img{filter:none;opacity:1;transform:scale(1.05)}
+  .marq .lw b{display:none;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#9aa3ae;white-space:nowrap}
+  .marq .lw.noimg b{display:block}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
+  @media(max-width:600px){.marq .lw{padding:0 22px;height:40px}.marq .lw img{max-height:31px;max-width:116px}}
 
   /* STATEMENT + figures */
   .stmt{padding:130px 0 100px}
@@ -316,7 +322,10 @@
 <section class="clients" aria-label="Clientes">
   <div class="wrap">
     <p class="clients-lead rv">Marcas que já produzem com a Grupo NF</p>
-    <div class="clirow rv d1" id="clitrack"></div>
+  </div>
+  <div class="marq"><div class="track" id="cli1"></div></div>
+  <div class="marq r2"><div class="track" id="cli2"></div></div>
+  <div style="display:none">
   </div>
 </section>
 
@@ -546,23 +555,83 @@ document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);}
 // CLIENTES — mural de logos (edite a lista; arquivos em img/clientes/<slug>.svg|png|webp|jpg)
 (function(){
   var clientes=[
-    {n:'RVB Malhas',s:'rvb-malhas'},
-    {n:'Evetex',s:'evetex'},
-    {n:'Malhatec',s:'malhatec'},
+    {n:'FIOSUL',s:'fiosul'},
+    {n:'Colcci',s:'colcci'},
+    {n:'Fischer',s:'fischer'},
+    {n:'Malharia Brasil',s:'malharia-brasil'},
+    {n:'Brustec',s:'brustec'},
+    {n:'Acostamento',s:'acostamento'},
+    {n:'Empório Stampe',s:'emporio-stampe'},
+    {n:'SPA',s:'spa'},
+    {n:'Beckhauser',s:'beckhauser'},
+    {n:'',s:'marca-trama'},
+    {n:'Corrente Marinha',s:'corrente-marinha'},
+    {n:'Tecebem',s:'tecebem'},
+    {n:'BrimTEX',s:'brimtex'},
+    {n:'Vans',s:'vans'},
+    {n:'',s:'marca-ave'},
+    {n:'Triton',s:'triton'},
+    {n:'',s:'camaleao'},
+    {n:'Di Sotti',s:'di-sotti'},
+    {n:'Kyly',s:'kyly'},
+    {n:'TFSC',s:'tfsc'},
+    {n:'Tulipa Têxtil',s:'tulipa'},
+    {n:'Biogás',s:'biogas'},
+    {n:'Guabi',s:'guabi'},
+    {n:'Palácio das Lãs',s:'palacio-das-las'},
+    {n:'RVB',s:'rvb'},
+    {n:'Bugbee',s:'bugbee'},
+    {n:'Greenvalley',s:'greenvalley'},
+    {n:'The Forest',s:'the-forest'},
+    {n:'Momentus',s:'momentus'},
+    {n:'Oasis',s:'oasis'},
+    {n:'Wilson Malhas',s:'wilson'},
+    {n:'',s:'marca-lotus'},
+    {n:'Ita',s:'ita'},
+    {n:'Texmalha',s:'texmalha'},
+    {n:'XT Têxtil',s:'xt-textil'},
+    {n:'Daniela Tombini',s:'daniela-tombini'},
+    {n:'Exclusiva Têxtil',s:'exclusiva'},
+    {n:'NCA Malhas',s:'nca'},
+    {n:'Trichê',s:'triche'},
+    {n:'',s:'marca-peixe'},
+    {n:'Mormaii',s:'mormaii'},
+    {n:'Lua Luá',s:'lua-lua'},
+    {n:'Artegola',s:'artegola'},
+    {n:'Kohll',s:'kohll'},
+    {n:'Cativa',s:'cativa'},
     {n:'Aradefe',s:'aradefe'},
-    {n:'Libélula',s:'libelula'}
+    {n:'Willrich',s:'willrich'},
+    {n:'',s:'marca-folha'},
+    {n:'Latina',s:'latina'},
+    {n:'Grupo Malwee',s:'grupo-malwee'},
+    {n:'Metatex',s:'metatex'},
+    {n:'VTX Malhas',s:'vtx'},
+    {n:'Hering',s:'hering'},
+    {n:'Stamp Lite',s:'stamp-lite'},
+    {n:'Luara',s:'luara'},
+    {n:'NVS',s:'nvs'},
+    {n:'A2M',s:'a2m'},
+    {n:'Fibra e Fio',s:'fibra-e-fio'},
+    {n:'JRtex',s:'jrtex'},
+    {n:'Huvispan',s:'huvispan'},
+    {n:'Staack',s:'staack'},
+    {n:'4k Têxtil',s:'4k-textil'},
+    {n:'Costa Rica',s:'costa-rica'}
   ];
-  var track=document.getElementById('clitrack');if(!track)return;
-  function add(c){
+  function node(c){
     var sp=document.createElement('span');sp.className='lw';
-    var img=document.createElement('img');img.alt=c.n;img.loading='lazy';
-    var exts=['svg','png','webp','jpg'],i=0;
+    var img=document.createElement('img');img.alt=c.n||'Cliente Grupo NF';
+    var exts=['png','svg','webp','jpg'],i=0;
     img.onerror=function(){i++;if(i<exts.length){img.src='img/clientes/'+c.s+'.'+exts[i];}else{sp.classList.add('noimg');img.remove();}};
     img.src='img/clientes/'+c.s+'.'+exts[0];
-    var b=document.createElement('b');b.textContent=c.n;
-    sp.appendChild(img);sp.appendChild(b);track.appendChild(sp);
+    var b=document.createElement('b');b.textContent=c.n||'';
+    sp.appendChild(img);sp.appendChild(b);return sp;
   }
-  clientes.forEach(add); // fileira única, logos coloridos
+  function fill(id,list){var t=document.getElementById(id);if(!t)return;for(var k=0;k<2;k++){list.forEach(function(c){t.appendChild(node(c));});}}
+  var mid=Math.ceil(clientes.length/2);
+  fill('cli1',clientes.slice(0,mid));
+  fill('cli2',clientes.slice(mid));
 })();
 
 // WhatsApp
