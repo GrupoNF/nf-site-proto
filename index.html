@@ -112,7 +112,7 @@
   .clients-lead{text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:26px}
   .marq{position:relative;overflow:hidden;padding:7px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
   .marq+.marq{margin-top:4px}
-  .marq .track{display:flex;align-items:center;width:max-content;animation:scrollx 95s linear infinite}
+  .marq .track{display:flex;align-items:center;width:max-content;animation:scrollx 48s linear infinite;will-change:transform}
   .marq.r2 .track{animation-direction:reverse}
   .marq:hover .track{animation-play-state:paused}
   .marq .lw{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px}
@@ -121,7 +121,6 @@
   .marq .lw b{display:none;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#9aa3ae;white-space:nowrap}
   .marq .lw.noimg b{display:block}
   @keyframes scrollx{to{transform:translateX(-50%)}}
-  @media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
   @media(max-width:600px){.marq .lw{padding:0 22px;height:40px}.marq .lw img{max-height:31px;max-width:116px}}
 
   /* STATEMENT + figures */
