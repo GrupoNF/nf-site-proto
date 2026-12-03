@@ -107,22 +107,11 @@
       document.body.appendChild(hf);hf.submit();
       setTimeout(function(){try{document.body.removeChild(hf);}catch(e){}},5000);
     }
-    // mensagem de WhatsApp pré-preenchida com os dados
-    var msg='Olá! Vim pelo site da NF e gostaria de um orçamento.\n\n'
-      +'• Produto: '+data.produto+'\n'
-      +'• Segmento: '+data.segmento+'\n'
-      +'• Quantidade: '+data.quantidade+'\n'
-      +'• Nome: '+data.nome+'\n'
-      +'• Empresa: '+data.empresa+'\n'
-      +'• CNPJ: '+data.cnpj+'\n'
-      +'• E-mail: '+data.email+'\n'
-      +'• Cidade/UF: '+data.cidade+' / '+data.uf;
-    var waLink='https://api.whatsapp.com/send?phone='+WA_NUM+'&text='+encodeURIComponent(msg);
-    document.getElementById('ffWa').href=waLink;
+    // mostra a confirmação (sem abrir WhatsApp — a equipe entra em contato)
     form.querySelector('.f-fields').style.display='none';
     form.querySelector('.ff-ok').classList.add('show');
+    try{form.querySelector('.ff-ok').scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
     try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'lead_submit',form_origem:ORIGEM,produto:data.produto});}catch(e){}
-    setTimeout(function(){location.href=waLink;},900); // leva o lead para a conversa já preenchida
   }
 
   render();
