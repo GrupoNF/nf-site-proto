@@ -2,7 +2,7 @@
 (function(){
   // ---- CONFIG (editar aqui) ----
   var WA_NUM   = '5547984428929';   // WhatsApp da NF (47 98442-8929)
-  var SHEET_URL= 'COLE_AQUI_O_URL_DO_APPS_SCRIPT'; // /exec do Apps Script (grava na planilha)
+  var SHEET_URL= 'https://script.google.com/macros/s/AKfycbzxSgjRFx3OkH9d_y5fS2gqaol5e0O5MnCpGBAI8_2jIKnR3EtEbEWBiXK8a8MzmD92/exec'; // /exec do Apps Script (grava na CRM NF)
   var ORIGEM   = 'Site — formulário';
 
   // links diretos de WhatsApp (botão "prefiro falar direto", rodapé, etc.)
