@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacolas e caixas personalizadas · Grupo NF</title>
+<meta name="description" content="Sacolas, caixas e embalagens personalizadas com a identidade da sua marca. Produção própria em Brusque/SC, atendemos todo o Brasil. Peça seu orçamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* LP sacolas — ajustes pontuais */
+  .lp-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+  .lp-nav .bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .lp-hero{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--blue) 0%,var(--navy) 100%);color:#fff;padding:60px 0 74px}
+  .lp-hero .colorstrip{position:absolute;top:0;left:0;right:0;height:14px;display:flex;z-index:1}
+  .lp-hero .colorstrip i{flex:1}
+  .lp-hero::before{content:"";position:absolute;right:-160px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 65%)}
+  .lp-hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}
+  .lp-hero .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bfe2f6;margin-bottom:18px}
+  .lp-hero h1{font-size:clamp(34px,5.2vw,62px);color:#fff;max-width:16ch}
+  .lp-hero p.sub{font-size:18.5px;color:#e6f3fc;margin:22px 0 4px;max-width:44ch}
+  .lp-feat{background:var(--paper);padding:78px 0}
+  .lp-feat .head{text-align:center;max-width:62ch;margin:0 auto 46px}
+  .lp-feat .head h2{font-size:clamp(28px,3.6vw,44px);color:var(--ink)}
+  .lp-feat .head p{color:var(--ink2);font-size:17.5px;margin-top:16px}
+  .lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .lp-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;transition:.35s var(--ease)}
+  .lp-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(4,30,56,.4)}
+  .lp-card .ic{width:50px;height:50px;border-radius:13px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .lp-card .ic svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lp-card h3{font-size:20px;color:var(--ink);margin-bottom:9px}
+  .lp-card p{color:var(--ink2);font-size:15.5px;line-height:1.6}
+  .lp-show{padding:0 0 10px}
+  .lp-show .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .lp-show img{border-radius:22px;width:100%;height:100%;object-fit:cover;max-height:420px}
+  .lp-show h2{font-size:clamp(26px,3.2vw,40px);color:var(--ink);margin-bottom:16px}
+  .lp-show p{color:var(--ink2);font-size:17px;line-height:1.65;margin-bottom:14px}
+  @media(max-width:860px){.lp-hero .wrap{grid-template-columns:1fr;gap:38px}.lp-grid{grid-template-columns:1fr}.lp-show .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="lp-nav">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="img/logo.png" alt="Grupo NF" onerror="this.style.display='none'">
+      <span class="crest">Grupo NF<small>Soluções têxteis</small></span>
+    </a>
+    <a href="#pedir" class="btn blue">Pedir orçamento</a>
+  </div>
+</header>
+
+<!-- HERO + FORM -->
+<section class="lp-hero" id="pedir">
+  <div class="colorstrip" aria-hidden="true"><i style="background:#b11e2f"></i><i style="background:#d83b2a"></i><i style="background:#e76a1f"></i><i style="background:#f0a01e"></i><i style="background:#f4cf3b"></i><i style="background:#c9d64a"></i><i style="background:#7faa3a"></i><i style="background:#2f8f5f"></i><i style="background:#1f9e8a"></i><i style="background:#189bbf"></i><i style="background:#1f7fc0"></i><i style="background:#0071b8"></i><i style="background:#0b4f8a"></i><i style="background:#6a4fae"></i><i style="background:#8e4a9e"></i><i style="background:#c2479a"></i><i style="background:#e0609e"></i><i style="background:#ef8bb0"></i><i style="background:#8a5a3c"></i><i style="background:#c99a5e"></i></div>
+  <div class="wrap">
+    <div class="cta-main rv">
+      <span class="eyebrow">Embalagem personalizada</span>
+      <h1>Sacolas e caixas que vestem a sua marca</h1>
+      <p class="sub">Da sacola à caixa, produzimos a embalagem que reforça a experiência da sua marca — com o mesmo padrão de acabamento que é referência no têxtil.</p>
+      <ul class="ff-list">
+        <li><span class="tk"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 16.8 5.7 21.4 8 14 2 9.4h7.6z"/></svg></span><div><b>Acabamento premium</b> com a identidade da sua marca</div></li>
+        <li><span class="tk"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Produção própria</b> em Brusque/SC, para todo o Brasil</div></li>
+        <li><span class="tk"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><b>Resposta rápida</b> no WhatsApp, de segunda a sexta</div></li>
+      </ul>
+      <a href="#" class="wa-alt" id="wa">Prefiro falar direto no WhatsApp →</a>
+    </div>
+
+    <div class="nf-form rv d1" id="nfForm" data-produto="Sacolas &amp; caixas">
+      <form id="orcForm" novalidate>
+        <div class="f-fields">
+          <div class="ff-head"><span class="ff-kick">Orçamento sem compromisso</span><span class="ff-count" id="ffCount">Passo 1 de 3</span></div>
+          <h3 id="ffTitle">O que você precisa apresentar?</h3>
+          <div class="ff-bar"><i id="ffBar"></i></div>
+
+          <div class="ff-step on" data-step="0">
+            <div class="ff-grid" id="prodGrid" role="radiogroup" aria-label="Produto de interesse"></div>
+            <input type="hidden" name="produto" id="fProduto" required>
+          </div>
+
+          <div class="ff-step" data-step="1">
+            <div class="ff-field">
+              <label>Qual o segmento da sua empresa?</label>
+              <select name="segmento" id="fSegmento" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Marca / confecção</option>
+                <option>Malharia / tecelagem</option>
+                <option>Facção</option>
+                <option>Loja / varejo</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="ff-field">
+              <label>Quantidade estimada de sacolas / caixas</label>
+              <select name="quantidade" id="fQuantidade" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Até 100</option>
+                <option>100 a 500</option>
+                <option>500 a 1.000</option>
+                <option>Acima de 1.000</option>
+                <option>Ainda não sei</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ff-step" data-step="2">
+            <div class="ff-field"><label>Nome</label><input name="nome" id="fNome" placeholder="Seu nome" required></div>
+            <div class="ff-field"><label>Empresa</label><input name="empresa" id="fEmpresa" placeholder="Nome da sua marca ou empresa" required></div>
+            <div class="ff-field"><label>WhatsApp</label><input name="whatsapp" id="fWhats" placeholder="(47) 9 0000-0000" inputmode="numeric" maxlength="16" required></div>
+            <div class="ff-row uf">
+              <div class="ff-field"><label>Cidade</label><input name="cidade" id="fCidade" placeholder="Sua cidade" required></div>
+              <div class="ff-field"><label>UF</label>
+                <select name="uf" id="fUf" required>
+                  <option value="" disabled selected>UF</option>
+                  <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-nav">
+            <button type="button" class="ff-back" id="ffBack" hidden>← Voltar</button>
+            <button type="button" class="ff-next" id="ffNext">Continuar <span class="ar">→</span></button>
+          </div>
+          <p class="ff-hint">Sem compromisso. Seus dados vão direto para a equipe da NF.</p>
+        </div>
+
+        <div class="ff-ok">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h3>Pedido enviado!</h3>
+          <p>A equipe da NF já recebeu o seu orçamento. Vamos te chamar no WhatsApp — ou abra a conversa agora:</p>
+          <a href="#" class="btn" id="ffWa">Abrir o WhatsApp <span class="ar">→</span></a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="lp-feat">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Embalagem com a cara da sua marca</h2>
+      <p>Cada sacola e cada caixa é desenvolvida junto com você — formato, material e acabamento pensados para a experiência que a sua marca quer entregar.</p>
+    </div>
+    <div class="lp-grid">
+      <div class="lp-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 16.8 5.7 21.4 8 14 2 9.4h7.6z"/></svg></div>
+        <h3>Acabamento premium</h3>
+        <p>O mesmo padrão reconhecido nas cartelas e mostruários, agora na embalagem que o seu cliente leva para casa.</p>
+      </div>
+      <div class="lp-card rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div>
+        <h3>Sob medida</h3>
+        <p>Formato, tamanho, cor e material desenvolvidos para o seu produto — da sacola de loja à caixa de coleção.</p>
+      </div>
+      <div class="lp-card rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5M17 3l3 4-3 4M7 13l-3 4 3 4"/></svg></div>
+        <h3>Produção própria</h3>
+        <p>Controle total de prazo e qualidade, com produção em Brusque/SC e envio para todo o Brasil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOSTRA -->
+<section class="lp-show">
+  <div class="wrap">
+    <img src="img/n-sacolas.jpg" alt="Sacolas e caixas personalizadas Grupo NF" onerror="this.src='img/prod-sacolas.jpg'" class="rv">
+    <div class="rv d1">
+      <h2>Da sacola à caixa, tudo com a sua marca</h2>
+      <p>A embalagem é o último contato da sua marca com o cliente — e o primeiro de quem recebe um presente. A NF produz sacolas e caixas que transformam esse momento em experiência.</p>
+      <p>Conte o que você precisa: nossa equipe desenvolve a solução ideal, do briefing à produção em escala.</p>
+      <a href="#pedir" class="btn blue" style="margin-top:12px">Pedir meu orçamento <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="fcol-brand">
+        <span class="crest">Grupo NF</span>
+        <p class="about">Cartelas de cores, mostruários, sacolas e caixas personalizadas para o setor têxtil. Produção própria em Brusque, Santa Catarina, atendendo marcas em todo o Brasil.</p>
+      </div>
+      <div>
+        <div class="fh">Navegação</div>
+        <a href="index.html#produtos">Produtos</a>
+        <a href="index.html#sustentabilidade">Sustentabilidade</a>
+        <a href="index.html#empresa">A empresa</a>
+        <a href="index.html">Site completo</a>
+      </div>
+      <div>
+        <div class="fh">Contato</div>
+        <a href="#" id="wa2">WhatsApp · 47 98442-8929</a>
+        <a href="https://www.gruponf.com.br" target="_blank" rel="noopener">gruponf.com.br</a>
+        <a href="#">Brusque / SC</a>
+      </div>
+    </div>
+    <div class="bot">
+      <span>© Grupo NF. Todos os direitos reservados.</span>
+      <span>Referência nacional em apresentação têxtil</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+</script>
+<script src="form.js"></script>
+</body>
+</html>
