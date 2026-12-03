@@ -37,6 +37,18 @@
     fw.value=o;
   });
 
+  // máscara de CNPJ (00.000.000/0000-00)
+  var fc=document.getElementById('fCnpj');
+  if(fc)fc.addEventListener('input',function(){
+    var d=fc.value.replace(/\D/g,'').slice(0,14), o='';
+    if(d.length>0)o=d.slice(0,2);
+    if(d.length>=3)o+='.'+d.slice(2,5);
+    if(d.length>=6)o+='.'+d.slice(5,8);
+    if(d.length>=9)o+='/'+d.slice(8,12);
+    if(d.length>=13)o+='-'+d.slice(12,14);
+    fc.value=o;
+  });
+
   var steps=form.querySelectorAll('.ff-step'), total=steps.length, cur=0;
   var bar=document.getElementById('ffBar'), count=document.getElementById('ffCount'), title=document.getElementById('ffTitle');
   var backB=document.getElementById('ffBack'), nextB=document.getElementById('ffNext');
@@ -57,10 +69,15 @@
     steps[cur].querySelectorAll('input,select').forEach(function(el){
       if(el.hasAttribute('required')&&!el.value.trim()){ok=false;el.style.borderColor='#d76a6a';setTimeout(function(){el.style.borderColor='';},1200);}
     });
-    if(cur===2){ var dig=fw.value.replace(/\D/g,''); if(dig.length<10){ok=false;fw.style.borderColor='#d76a6a';setTimeout(function(){fw.style.borderColor='';},1200);} }
+    if(cur===2){
+      var dig=fw.value.replace(/\D/g,''); if(dig.length<10){ok=false;mark(fw);}
+      if(fc){var cd=fc.value.replace(/\D/g,''); if(cd.length!==14){ok=false;mark(fc);}}
+      var fe=form.querySelector('[name="email"]'); if(fe && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe.value.trim())){ok=false;mark(fe);}
+    }
     return ok;
   }
   function shake(el){el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});}
+  function mark(el){el.style.borderColor='#d76a6a';setTimeout(function(){el.style.borderColor='';},1200);}
 
   nextB.addEventListener('click',function(){
     if(!validStep())return;
@@ -75,8 +92,8 @@
     var utms=new URLSearchParams(location.search);
     var data={
       data:new Date().toLocaleDateString('pt-BR'),
-      nome:val('nome'), empresa:val('empresa'), whatsapp:val('whatsapp'),
-      cidade:val('cidade'), uf:val('uf'), produto:val('produto'),
+      nome:val('nome'), empresa:val('empresa'), cnpj:val('cnpj'), email:val('email'),
+      whatsapp:val('whatsapp'), cidade:val('cidade'), uf:val('uf'), produto:val('produto'),
       segmento:val('segmento'), quantidade:val('quantidade'),
       origem:ORIGEM,
       utm_source:utms.get('utm_source')||'', utm_medium:utms.get('utm_medium')||'',
@@ -97,6 +114,8 @@
       +'• Quantidade: '+data.quantidade+'\n'
       +'• Nome: '+data.nome+'\n'
       +'• Empresa: '+data.empresa+'\n'
+      +'• CNPJ: '+data.cnpj+'\n'
+      +'• E-mail: '+data.email+'\n'
       +'• Cidade/UF: '+data.cidade+' / '+data.uf;
     var waLink='https://api.whatsapp.com/send?phone='+WA_NUM+'&text='+encodeURIComponent(msg);
     document.getElementById('ffWa').href=waLink;
