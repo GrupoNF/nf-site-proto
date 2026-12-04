@@ -52,7 +52,7 @@
   var steps=form.querySelectorAll('.ff-step'), total=steps.length, cur=0;
   var bar=document.getElementById('ffBar'), count=document.getElementById('ffCount'), title=document.getElementById('ffTitle');
   var backB=document.getElementById('ffBack'), nextB=document.getElementById('ffNext');
-  var TITLES=['O que você precisa apresentar?','Conte um pouco sobre a sua operação','Para onde enviamos a proposta?'];
+  var TITLES=['O que você precisa produzir?','Conte um pouco sobre a sua operação','Para onde enviamos a proposta?'];
 
   function render(){
     steps.forEach(function(s,i){s.classList.toggle('on',i===cur);});
